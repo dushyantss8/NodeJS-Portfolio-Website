@@ -1,0 +1,86 @@
+<section id="bonus" class="section bonus-section">
+  <div class="container">
+    <%- include('./section-header', {
+      eyebrow: 'Ops Lab',
+      title: 'DevOps Showcase',
+      subtitle: 'Pipeline, containers, cloud, and contribution visuals — animated for the portfolio.'
+    }) %>
+
+    <div class="row g-4">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="glass-panel p-4 h-100">
+          <h3 class="h6 mb-3"><i class="fa-solid fa-diagram-project me-2 text-accent"></i>CI/CD Workflow</h3>
+          <div class="pipeline">
+            <div class="pipe-step"><i class="fa-brands fa-git-alt"></i><span>Commit</span></div>
+            <div class="pipe-arrow"></div>
+            <div class="pipe-step"><i class="fa-solid fa-gears"></i><span>Build</span></div>
+            <div class="pipe-arrow"></div>
+            <div class="pipe-step"><i class="fa-solid fa-vial"></i><span>Test</span></div>
+            <div class="pipe-arrow"></div>
+            <div class="pipe-step"><i class="fa-brands fa-docker"></i><span>Image</span></div>
+            <div class="pipe-arrow"></div>
+            <div class="pipe-step"><i class="fa-solid fa-rocket"></i><span>Deploy</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="glass-panel p-4 h-100">
+          <h3 class="h6 mb-3"><i class="fa-brands fa-docker me-2 text-accent"></i>Container Flow</h3>
+          <div class="docker-anim">
+            <div class="docker-whale"><i class="fa-brands fa-docker"></i></div>
+            <div class="docker-boxes">
+              <span class="d-box">app</span>
+              <span class="d-box">db</span>
+              <span class="d-box">redis</span>
+              <span class="d-box">nginx</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-up">
+        <div class="glass-panel p-4 h-100">
+          <h3 class="h6 mb-3"><i class="fa-brands fa-aws me-2 text-accent"></i>AWS Cloud Sketch</h3>
+          <div class="aws-illu">
+            <div class="aws-node aws-users">Users</div>
+            <div class="aws-line"></div>
+            <div class="aws-node aws-alb">ALB / Nginx</div>
+            <div class="aws-line"></div>
+            <div class="aws-row">
+              <div class="aws-node">EC2</div>
+              <div class="aws-node">S3</div>
+              <div class="aws-node">IAM</div>
+              <div class="aws-node">Secrets</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-panel p-4 h-100">
+          <h3 class="h6 mb-3"><i class="fa-brands fa-github me-2 text-accent"></i>Contribution Graph</h3>
+          <div class="contrib-graph" aria-hidden="true" id="contrib-graph"></div>
+          <p class="small text-muted-custom mt-2 mb-0">Placeholder contribution heatmap — swap with live GitHub stats later.</p>
+        </div>
+      </div>
+
+      <div class="col-12" data-aos="zoom-in">
+        <div class="glass-panel p-4">
+          <h3 class="h6 mb-3"><i class="fa-solid fa-sitemap me-2 text-accent"></i>Architecture Snapshot</h3>
+          <div class="arch-diagram">
+            <div class="arch-box">Client</div>
+            <span class="arch-chevron">→</span>
+            <div class="arch-box">Nginx</div>
+            <span class="arch-chevron">→</span>
+            <div class="arch-box accent">Express + EJS</div>
+            <span class="arch-chevron">→</span>
+            <div class="arch-box">PM2</div>
+            <span class="arch-chevron">→</span>
+            <div class="arch-box">Ubuntu / AWS EC2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

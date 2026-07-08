@@ -1,0 +1,18 @@
+<section id="tools" class="section tools-section">
+  <div class="container">
+    <%- include('./section-header', {
+      eyebrow: 'Daily Drivers',
+      title: 'Tools & Platforms',
+      subtitle: 'Technologies I use across development, deployment, and operations.'
+    }) %>
+
+    <div class="tools-grid" data-aos="fade-up">
+      <% portfolio.tools.forEach(function(tool) { %>
+        <div class="tool-item glass-panel" title="<%= tool.name %>">
+          <i class="<%= tool.icon %>"></i>
+          <span><%= tool.name %></span>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>

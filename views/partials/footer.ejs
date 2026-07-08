@@ -1,0 +1,75 @@
+<footer class="site-footer">
+  <div class="footer-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="row g-4 gy-5">
+      <div class="col-lg-4">
+        <a class="brand-logo footer-brand" href="/#home">
+          <span class="brand-mark">DV</span>
+          <span class="brand-text"><%= owner.name %></span>
+        </a>
+        <p class="footer-tagline mt-3">
+          Software Engineer → DevOps. Building reliable systems with Linux, Docker, AWS &amp; CI/CD.
+        </p>
+        <div class="social-row mt-4">
+          <a href="<%= social.github %>" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-btn">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="<%= social.linkedin %>" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-btn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="mailto:<%= owner.email %>" aria-label="Email" class="social-btn">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a href="tel:<%= owner.phone.replace(/\s/g, '') %>" aria-label="Phone" class="social-btn">
+            <i class="fa-solid fa-phone"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6 class="footer-heading">Quick Links</h6>
+        <ul class="footer-links list-unstyled">
+          <% nav.slice(0, 4).forEach(function(item) { %>
+            <li><a href="<%= item.href %>"><%= item.label %></a></li>
+          <% }) %>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6 class="footer-heading">More</h6>
+        <ul class="footer-links list-unstyled">
+          <% nav.slice(4).forEach(function(item) { %>
+            <li><a href="<%= item.href %>"><%= item.label %></a></li>
+          <% }) %>
+        </ul>
+      </div>
+
+      <div class="col-md-4 col-lg-4">
+        <h6 class="footer-heading">Contact</h6>
+        <ul class="footer-links list-unstyled">
+          <li>
+            <i class="fa-solid fa-envelope me-2 text-accent"></i>
+            <a href="mailto:<%= owner.email %>"><%= owner.email %></a>
+          </li>
+          <li>
+            <i class="fa-solid fa-phone me-2 text-accent"></i>
+            <a href="tel:<%= owner.phone.replace(/\s/g, '') %>"><%= owner.phone %></a>
+          </li>
+          <li>
+            <i class="fa-solid fa-location-dot me-2 text-accent"></i>
+            <%= owner.location %>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom mt-5 pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <p class="mb-0 small text-muted-custom">
+        &copy; <%= currentYear %> <%= owner.name %>. All rights reserved.
+      </p>
+      <p class="mb-0 small text-muted-custom">
+        Built with <span class="text-accent">Express</span> · <span class="text-accent">EJS</span> · Node.js
+      </p>
+    </div>
+  </div>
+</footer>

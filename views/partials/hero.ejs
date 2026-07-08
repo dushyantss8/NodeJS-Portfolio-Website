@@ -1,0 +1,81 @@
+<section id="home" class="hero-section">
+  <div id="particles-js" class="hero-particles" aria-hidden="true"></div>
+  <div class="hero-gradient" aria-hidden="true"></div>
+
+  <div class="container position-relative">
+    <div class="row align-items-center min-vh-100 gy-5 py-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <p class="hero-greeting"><%= portfolio.hero.greeting %></p>
+        <h1 class="hero-name">
+          I'm <span class="gradient-text"><%= portfolio.hero.name %></span>
+        </h1>
+        <ul class="hero-roles list-unstyled d-flex flex-wrap gap-2 mb-3">
+          <% portfolio.hero.roles.forEach(function(role) { %>
+            <li><span class="role-chip"><%= role %></span></li>
+          <% }) %>
+        </ul>
+        <p class="hero-typed mb-4">
+          <span class="typed-prefix">&gt;</span>
+          <span id="typed-roles" class="typed-text"></span>
+        </p>
+        <p class="hero-intro text-muted-custom mb-4">
+          <%= portfolio.hero.intro %>
+        </p>
+        <div class="hero-cta d-flex flex-wrap gap-3">
+          <a href="/resume/download" class="btn btn-premium btn-primary-glow">
+            <i class="fa-solid fa-download me-2"></i>Download Resume
+          </a>
+          <a href="#contact" class="btn btn-premium btn-outline-glow">
+            <i class="fa-solid fa-paper-plane me-2"></i>Contact Me
+          </a>
+          <a href="#contact" class="btn btn-premium btn-hire">
+            <i class="fa-solid fa-briefcase me-2"></i>Hire Me
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="150">
+        <div class="hero-visual">
+          <div class="glow-orb glow-orb-1"></div>
+          <div class="glow-orb glow-orb-2"></div>
+          <div class="glow-orb glow-orb-3"></div>
+
+          <div class="hero-stage glass-panel">
+            <div class="stage-core">
+              <i class="fa-solid fa-cloud stage-cloud"></i>
+              <span class="stage-label">DevOps Mesh</span>
+            </div>
+            <% portfolio.floatingIcons.forEach(function(icon, i) { %>
+              <div
+                class="float-icon float-icon-<%= i + 1 %>"
+                style="--delay: <%= icon.delay %>s"
+                title="<%= icon.name %>"
+              >
+                <i class="<%= icon.icon %>"></i>
+              </div>
+            <% }) %>
+          </div>
+
+          <div class="mini-terminal glass-panel mt-4" aria-hidden="true">
+            <div class="terminal-bar">
+              <span></span><span></span><span></span>
+              <em>dv@linux:~</em>
+            </div>
+            <pre id="hero-terminal" class="terminal-body"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-indicator" aria-label="Scroll to about">
+    <span></span>
+  </a>
+
+  <script type="application/json" id="typed-data">
+    <%- JSON.stringify(portfolio.hero.typedStrings) %>
+  </script>
+  <script type="application/json" id="terminal-data">
+    <%- JSON.stringify(portfolio.terminalCommands) %>
+  </script>
+</section>

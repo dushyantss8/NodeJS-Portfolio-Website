@@ -1,0 +1,24 @@
+<section id="blog" class="section blog-section">
+  <div class="container">
+    <%- include('./section-header', {
+      eyebrow: 'Writing',
+      title: 'Latest Articles',
+      subtitle: 'Notes on Linux, Docker, AWS, DevOps, and Node.js.'
+    }) %>
+
+    <div class="row g-4">
+      <% portfolio.blogs.forEach(function(post, i) { %>
+        <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="<%= (i % 3) * 80 %>">
+          <article class="blog-card glass-panel h-100">
+            <div class="blog-meta">
+              <span class="blog-cat"><%= post.category %></span>
+              <span class="blog-date"><%= post.date %> · <%= post.readTime %></span>
+            </div>
+            <h3 class="h5 mt-3"><%= post.title %></h3>
+            <p class="small text-muted-custom mb-0"><%= post.excerpt %></p>
+          </article>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>

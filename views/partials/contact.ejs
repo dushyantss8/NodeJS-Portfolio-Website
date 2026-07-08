@@ -1,0 +1,89 @@
+<section id="contact" class="section contact-section">
+  <div class="container">
+    <%- include('./section-header', {
+      eyebrow: 'Get In Touch',
+      title: 'Contact',
+      subtitle: 'Open to DevOps roles, freelance deployments, and engineering collaborations.'
+    }) %>
+
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="contact-info glass-panel h-100">
+          <h3 class="h5 mb-4">Let's build reliable systems</h3>
+          <ul class="contact-list list-unstyled">
+            <li>
+              <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:<%= owner.email %>"><%= owner.email %></a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-icon"><i class="fa-solid fa-phone"></i></span>
+              <div>
+                <strong>Phone</strong>
+                <a href="tel:<%= owner.phone.replace(/\s/g, '') %>"><%= owner.phone %></a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-icon"><i class="fa-solid fa-location-dot"></i></span>
+              <div>
+                <strong>Location</strong>
+                <span><%= owner.location %></span>
+              </div>
+            </li>
+          </ul>
+          <div class="social-row mt-4">
+            <a href="<%= social.github %>" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="<%= social.linkedin %>" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7" data-aos="fade-left">
+        <form id="contact-form" class="contact-form glass-panel" method="POST" action="/contact" novalidate>
+          <div id="contact-alert" class="alert d-none" role="alert"></div>
+
+          <% if (typeof contactSuccess !== 'undefined' && contactSuccess) { %>
+            <div class="alert alert-success-custom" role="alert">
+              <i class="fa-solid fa-circle-check me-2"></i>
+              Thank you! Your message has been received.
+            </div>
+          <% } %>
+
+          <% if (typeof contactError !== 'undefined' && contactError) { %>
+            <div class="alert alert-danger-custom" role="alert">
+              <i class="fa-solid fa-circle-exclamation me-2"></i>
+              Please fix the errors and try again.
+            </div>
+          <% } %>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="name">Name</label>
+              <input type="text" class="form-control form-control-premium" id="name" name="name" required minlength="2" maxlength="80" placeholder="Your name" value="<%= typeof formData !== 'undefined' && formData.name ? formData.name : '' %>" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="email">Email</label>
+              <input type="email" class="form-control form-control-premium" id="email" name="email" required placeholder="you@example.com" value="<%= typeof formData !== 'undefined' && formData.email ? formData.email : '' %>" />
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="subject">Subject</label>
+              <input type="text" class="form-control form-control-premium" id="subject" name="subject" required minlength="3" maxlength="120" placeholder="How can I help?" value="<%= typeof formData !== 'undefined' && formData.subject ? formData.subject : '' %>" />
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="message">Message</label>
+              <textarea class="form-control form-control-premium" id="message" name="message" rows="5" required minlength="10" maxlength="2000" placeholder="Tell me about the role, project, or deployment…"><%= typeof formData !== 'undefined' && formData.message ? formData.message : '' %></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-premium btn-primary-glow w-100 w-md-auto" id="contact-submit">
+                <span class="btn-label"><i class="fa-solid fa-paper-plane me-2"></i>Send Message</span>
+                <span class="btn-loading d-none"><i class="fa-solid fa-spinner fa-spin me-2"></i>Sending…</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+<section id="certifications" class="section certifications-section">
+  <div class="container">
+    <%- include('./section-header', {
+      eyebrow: 'Learning Path',
+      title: 'Certifications',
+      subtitle: 'Continuous upskilling across cloud, containers, Linux, and CI/CD.'
+    }) %>
+
+    <div class="row g-4">
+      <% portfolio.certifications.forEach(function(cert, i) { %>
+        <div class="col-md-6 col-xl-3" data-aos="flip-left" data-aos-delay="<%= i * 90 %>">
+          <div class="cert-card glass-panel h-100 text-center">
+            <div class="cert-icon">
+              <i class="<%= cert.icon %>"></i>
+            </div>
+            <h3 class="h6 mt-3"><%= cert.title %></h3>
+            <p class="small text-muted-custom mb-1"><%= cert.issuer %></p>
+            <span class="cert-year"><%= cert.year %></span>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>

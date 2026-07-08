@@ -1,0 +1,56 @@
+<section id="about" class="section about-section">
+  <div class="container">
+    <%- include('./section-header', {
+      eyebrow: 'Who I Am',
+      title: 'About Me',
+      subtitle: 'Software Engineer with 4+ years experience, transitioning into full-time DevOps.'
+    }) %>
+
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-4" data-aos="zoom-in">
+        <div class="profile-card glass-panel text-center">
+          <div class="profile-ring">
+            <div class="profile-avatar">
+              <span>DV</span>
+              <i class="fa-solid fa-user profile-placeholder-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+          <h3 class="h5 mt-4 mb-1"><%= owner.name %></h3>
+          <p class="text-accent mb-3">DevOps · Software Engineer</p>
+          <p class="small text-muted-custom mb-0">
+            <i class="fa-solid fa-location-dot me-1"></i><%= owner.location %>
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-8" data-aos="fade-left">
+        <% portfolio.about.summary.forEach(function(para) { %>
+          <p class="about-text"><%= para %></p>
+        <% }) %>
+
+        <div class="highlight-tags mt-4">
+          <% portfolio.about.highlights.forEach(function(h) { %>
+            <span class="tag-pill"><%= h %></span>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-4 stats-row">
+      <% portfolio.stats.forEach(function(stat, i) { %>
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="<%= i * 80 %>">
+          <div class="stat-card glass-panel text-center">
+            <% if (stat.display) { %>
+              <div class="stat-value text-gradient-static"><%= stat.display %></div>
+            <% } else { %>
+              <div class="stat-value">
+                <span class="counter" data-target="<%= stat.value %>">0</span><%= stat.suffix %>
+              </div>
+            <% } %>
+            <div class="stat-label"><%= stat.label %></div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>

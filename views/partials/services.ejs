@@ -1,0 +1,23 @@
+<section id="services" class="section services-section">
+  <div class="container">
+    <%- include('./section-header', {
+      eyebrow: 'What I Offer',
+      title: 'Services',
+      subtitle: 'Engineering and operations services for reliable delivery.'
+    }) %>
+
+    <div class="row g-4">
+      <% portfolio.services.forEach(function(svc, i) { %>
+        <div class="col-md-6 col-xl-3" data-aos="zoom-in" data-aos-delay="<%= (i % 4) * 80 %>">
+          <div class="service-card glass-panel h-100 text-center">
+            <div class="service-icon">
+              <i class="<%= svc.icon %>"></i>
+            </div>
+            <h3 class="h6 mt-3"><%= svc.title %></h3>
+            <p class="small text-muted-custom mb-0"><%= svc.description %></p>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
